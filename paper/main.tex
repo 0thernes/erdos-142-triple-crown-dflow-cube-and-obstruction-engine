@@ -1,0 +1,289 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs,array,placeins,microtype,xcolor}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds\do\_\do\-\do\.}
+\makeatother
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\code}[1]{{\normalfont\ttfamily\small\nolinkurl{#1}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title[Erd\H{o}s \#142 Triple-Crown, D-Flow \& Exact Crowns]{Machine-Checked All-\texorpdfstring{$k$}{k} \texorpdfstring{$D$}{D}-Flow Duals, 4c Binary Half-Rank Obstructions, Exact S\'{a}rk\"{o}zy Extremals \texorpdfstring{$r_{\mathrm{sq}}(1..50)$}{r\_sq(1..50)}, Affine Plane Crowns \texorpdfstring{$r_4(\F_5^2)=11$}{r\_4(F\_5\^{}2)=11} and \texorpdfstring{$r_5(\F_7^2)=22$}{r\_5(F\_7\^{}2)=22}, and Erd\H{o}s \#160 Transfers in Zero-Mathlib Lean 4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Code: \url{https://github.com/0thernes/erdos-142-triple-crown-dflow-cube-and-obstruction-engine}. Independent machine-checked research monograph (\textbf{Not peer reviewed}).}
+
+\subjclass[2020]{11B25, 11B30, 05B25, 05D10, 68V20}
+\keywords{Erd\H{o}s Problem \#142, arithmetic progressions, D-flow potential duals, Behrend--Elkin barrier, cap sets, Furstenberg--S\'{a}rk\"{o}zy extremals, affine planes and cubes, Erd\H{o}s Problem \#160, Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean~4.36.0 formalization and exact-integer verification suite spanning six structural pillars surrounding Erd\H{o}s Problem~\#142 (the asymptotic density $r_k(N)$ of $k$-term arithmetic-progression-free sets) and its three adjacent ``Triple Crown'' regimes: cap sets over $\F_3^n$ (4a), Furstenberg--S\'{a}rk\"{o}zy square-difference-free sets (4b), and sub-2 Behrend--Elkin exponents for $r_3(N)$ (4c), together with finite affine plane/cube crowns and Erd\H{o}s Problem~\#160.
+First, we establish the universal all-$k$ $D$-flow periodic averaging and sharp zero-padding inequality $(k-1)(N+D_N)\le kN$, verify byte-packed $O(1)$ GMP potential duals proving exact periodic optima $\beta_3(1..8)$ and $\beta_4(1..3)$ without \code{native_decide}, and prove a zero-Mathlib dyadic reciprocal-sum bridge linking $D$-flow densities to Erd\H{o}s Problem~\#3.
+Second, we formalize the binary observability rank-nullity budget $2^d \le 2^m |\ker(M)|$, finite-grid coarea $\sum 2^{r(y)} \le (2M)^d$, and the universal rank-1-even spectral obstruction showing that every finite-state machine satisfying $(W_L \le 1/2, W_H \le 1/4, k_H \ge 1)$ obeys $4^d (T_{\mathrm{eff}}^d \mathbf{1})_i \le (19 S)^d$, locking its powering constant strictly above $2.097 > 2$; we also formalize carry-rectangle contamination counterexamples, all-base carry-guard soundness, and non-rectangular correlated cap dominance.
+Third, we prove unconditional tag-fibered cap-set products over $\F_3^{m+n}$, an all-$N$ pure-integer multinomial weight-entropy theorem $\binom{N}{a,b,c}a^a b^b c^c \le N^N$, a general codimension-1 affine hyperplane label-extension dichotomy, and pure-kernel verification of the $20$-point Pellegrino cap in $\F_3^4$.
+Fourth, we prove a universal all-$(B,k,w)$ square-difference locality obstruction via $q=B^w+1$, general coprime CRT lifts with Ruzsa powering ($65^{103} < 7^{221} < 65^{104}$), and pure-kernel exact Furstenberg--S\'{a}rk\"{o}zy extremals $r_{\mathrm{sq}}(N)$ for all $50$ consecutive integers $1 \le N \le 50$ (OEIS A030193) using a non-circular $763$-node clique-cover and span-split proof tree.
+Fifth, we give end-to-end pure-kernel geometric proofs of both exact affine plane crowns $r_4(\F_5^2)=11$ and $r_5(\F_7^2)=22$, prove a universal all-prime 3D parallel-plane deficit-square ceiling yielding $r_3(\F_3^3)=9$, $r_4(\F_5^3)\le 49$, and $r_5(\F_7^3)\le 144$, and certify explicit $42$-point $\F_5^3$ ($775$ lines) and $104$-point $\F_7^3$ ($2{,}793$ lines) witnesses alongside all-dimension 3D supersaturation averaging transfer.
+Sixth, we formalize all-$k$ chromatic-density duality, exact Erd\H{o}s~\#160 transfers $2N \le c r_4(N)$ and $M \le c r_3(M)$ ($3M \le 2N+1$), exact finite anti-substitution separation $\chi_4(4..34)=2 < 3 = h(4..12)$, and explicit non-vacuity and adversarial negative controls across all six modules.
+All $43$ audited declarations compile with zero warnings, replay cleanly under \code{leanchecker --fresh}, depend strictly on standard foundations (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), and pass an AST-audited zero-float exact-integer Python oracle with live Lean kernel tamper rejection.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Verification Boundaries}
+\label{sec:intro}
+
+Understanding the maximum cardinality $r_k(N)$ of a subset of $\{0,1,\dots,N-1\}$ containing no non-trivial $k$-term arithmetic progression ($k$-AP), posed by Erd\H{o}s and Tur\'{a}n~\cite{ErdosTuran1936} and highlighted in Erd\H{o}s Problem~\#142, sits at the intersection of additive combinatorics, finite geometry, and extremal coloring. Landmark milestones include Behrend's spherical construction~\cite{Behrend1946}, Roth's Fourier-analytic upper bound~\cite{Roth1953}, Szemer\'{e}di's theorem~\cite{Szemeredi1975}, Elkin's and Green--Wolf's refinements of the lower bound~\cite{Elkin2011,GreenWolf2010}, the polynomial-method cap-set breakthrough of Ellenberg--Gijswijt~\cite{EllenbergGijswijt2017} complementing Edel's product caps~\cite{Edel2004} and Pellegrino's exact $20$-cap in $\F_3^4$~\cite{Pellegrino1970}, Furstenberg--S\'{a}rk\"{o}zy square-difference bounds~\cite{Sarkozy1978,Ruzsa1984}, Kelley--Meka's quasi-polynomial upper bound for $r_3(N)$~\cite{KelleyMeka2023}, and Erd\H{o}s~\#160 rainbow-coloring inquiries~\cite{Erdos1970,Hunter2022}.
+
+\begin{remark}[Strict Epistemic Boundary]
+This monograph is \textbf{not peer reviewed}. It does \textbf{not} solve Erd\H{o}s Problem~\#142, Erd\H{o}s Problem~\#3, the asymptotic cap-set constant $c_3$ (4a), the exact Furstenberg--S\'{a}rk\"{o}zy exponent (4b), the sub-2 Behrend--Elkin constant $C < 2$ for $r_3(N)$ (4c), Erd\H{o}s Problem~\#160 asymptotics $h(N)$, exact 3D cube values $r_4(\F_5^3)$ or $r_5(\F_7^3)$, or all-state closure of $D$-flow \code{C07}. Every grand open problem remains \textbf{open}. What is established here is a complete, zero-Mathlib, machine-checked collection of exact structural theorems, finite extremal proofs, universal obstructions, and certified witnesses verified independently by Lean~4.36.0 (\code{leanchecker --fresh}) and a zero-float Python oracle.
+\end{remark}
+
+\subsection{Architecture and Summary of Machine-Checked Contributions}
+The repository \code{erdos-142-triple-crown-dflow-cube-and-obstruction-engine} imports \textbf{zero Mathlib} and enables \code{autoImplicit = false} and \code{warningAsError = true}. No theorem uses \code{sorry}, \code{admit}, \code{native_decide}, \code{unsafe}, \code{partial}, or custom axioms. Table~\ref{tab:overview} summarizes the six proof modules and the isolated Palomar specification (\code{Challenge.lean} / \code{Solution.lean}).
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-Mathlib Lean 4.36.0 modules, headline theorems, and verified axiom footprints.}
+\label{tab:overview}
+\footnotesize
+\begin{tabular}{@{}L{1.55cm}L{5.15cm}L{5.35cm}L{2.35cm}@{}}
+\toprule
+\textbf{Module} & \textbf{Headline Lean Declarations} & \textbf{Mathematical Scope} & \textbf{Axioms} \\
+\midrule
+Core & \code{sumNat}, \code{cauchy_schwarz_nat}, \code{Log2UpperCert}, \code{QRat} & Exact natural sums, averaging, Cauchy--Schwarz, integer log brackets & \code{propext}, \code{Quot.sound} \\
+\addlinespace[2pt]
+Module 1 (\code{C1}) & \code{dflow_zero_padding_all_k}, \code{dflow_exact_atlas_k3_D1_to_8_and_k4_D1_to_3}, \code{erdos3_dflow_dyadic_summability_bridge} & All-$k$ $D$-flow padding, byte-packed duals $\beta_3(1..8)$, $\beta_4(1..3)$, Erd\H{o}s \#3 bridge & Standard ($\le 3$) \\
+\addlinespace[2pt]
+Module 2 (\code{C2}) & \code{binary_observability_rank_nullity_budget}, \code{rank1_even_spectral_obstruction_all_machines}, \code{carry_guard_product_3ap_free} & $2^d \le 2^m |\ker(M)|$, coarea, $C > 2.097 > 2$ rank-1-even barrier, carry guards & \code{solve_C2}: 0 \code{choice} \\
+\addlinespace[2pt]
+Module 3 (\code{C3}) & \code{tag_fibered_capset_product_3ap_free}, \code{multinomial_weight_entropy_all_N}, \code{affine_label_dichotomy_general} & Tag-fibered $\F_3^{m+n}$ product, all-$N$ trinomial entropy, Pellegrino $20$-cap & \code{solve_C3}: 0 \code{choice} \\
+\addlinespace[2pt]
+Module 4 (\code{C4}) & \code{sarkozy_locality_obstruction_all_B_k_w}, \code{sarkozy_general_crt_product}, \code{exact_sarkozy_extremals_1_to_50} & All-$(B,k,w)$ locality obstruction, CRT/Ruzsa lift, exact $r_{\mathrm{sq}}(1..50)$ & Standard ($\le 3$) \\
+\addlinespace[2pt]
+Module 5 (\code{C5}) & \code{exact_r4_f5_sq_eq_11}, \code{exact_r5_f7_sq_eq_22}, \code{universal_fp3_plane_deficit_bound}, \code{exact_f5_cube_42_and_f7_cube_104_and_supersat} & Exact $r_4(\F_5^2)=11$ \& $r_5(\F_7^2)=22$; $42$-pt $\F_5^3$, $104$-pt $\F_7^3$, 3D ceilings & Standard ($\le 3$) \\
+\addlinespace[2pt]
+Module 6 (\code{C6}) & \code{chromatic_density_duality_all_k}, \code{erdos160_exact_transfers}, \code{erdos160_anti_substitution_separation} & $2N \le c r_4(N)$, $M \le c r_3(M)$, $\chi_4(4..34)=2 < 3 = h(4..12)$, controls & Standard ($\le 3$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Module 1: Universal All-\texorpdfstring{$k$}{k} \texorpdfstring{$D$}{D}-Flow Engine and Exact Periodic Atlas}
+\label{sec:m1}
+
+For $k \ge 3$ and $D \ge 1$, a periodic binary word $w : \N \to \mathrm{Bool}$ of period $P \ge 1$ is \emph{$(k,D)$-periodic-safe} if no arithmetic progression $a, a+d, \dots, a+(k-1)d$ with $1 \le d \le D$ lies entirely inside $\{n : w(n \bmod P) = \mathrm{true}\}$.
+
+\begin{theorem}[All-$k$ Periodic Averaging, Zero-Padding, and Erd\H{o}s \#3 Bridge]
+\label{thm:m1}
+Let $k \ge 3$.
+\begin{enumerate}
+  \item \emph{Zero-padding sandwich:} For every $N \ge 1$, letting $D_N = \lfloor (N-1)/(k-1) \rfloor$, appending $D_N$ zero-buffer coordinates converts any $(k, D_N)$-periodic-safe word into a $k$-AP-free set on $[0, N+D_N)$ with sharp padding loss $(k-1)(N+D_N) \le kN$.
+  \item \emph{Byte-packed potential dual soundness:} Given a potential table $\varphi : [0, 2^L) \to [0, 255]$ stored as a single byte-packed natural number (\code{getPotByte}) and verified across all $2^L$ window states via binary divide-and-conquer (\code{allBelowPow2}), if $q \cdot b + \varphi(s') - \varphi(s) \le p$ for every legal transition $s \xrightarrow{b} s'$, then every periodic $(k,D)$-safe word of period $P$ satisfies $q \cdot \mathrm{wt}(w) \le p \cdot P$.
+  \item \emph{Pure-kernel exact atlas:} Without \code{native_decide}, the exact periodic optima are
+  \[
+    \beta_3(1) = \tfrac{2}{3},\quad \beta_3(2) = \beta_3(3) = \tfrac{1}{2},\quad \beta_3(4)=\cdots=\beta_3(8)=\tfrac{4}{9},
+  \]
+  and
+  \[
+    \beta_4(1) = \tfrac{3}{4},\quad \beta_4(2) = \beta_4(3) = \tfrac{2}{3},
+  \]
+  each certified by both an explicit periodic witness and a universal all-period dual potential.
+  \item \emph{Additional gates and Erd\H{o}s \#3 bridge:} We formalize the all-prime orbit-direction gate, the exact cubic alteration gate, geometric-grid loss transfer, and a zero-Mathlib dyadic reciprocal-sum inequality linking $D$-flow periodic density directly to dyadic slices $\sum_{t < m} |A \cap [2^t, 2^{t+1})| / 2^{t+1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Formalization notes]
+In Lean~4.36.0, naive \code{Array.getD} or unary \code{List.range} scans over $256+$ states hit \code{maxRecDepth} inside kernel reduction. Packing $\varphi$ into a single GMP \code{Nat} and checking all $2^L$ states with binary tree recursion \code{allBelowPow2} reduces recursion depth from $2^L$ to $L \le 12$, compiling all five dual certificates in $2.4$\,s.
+\end{proof}
+
+\FloatBarrier
+
+\section{Module 2: 4c Binary Observability Half-Rank Budget and Spectral Obstruction}
+\label{sec:m2}
+
+In the sub-2 Behrend--Elkin regime (4c), where a construction of size $N \exp(-C \sqrt{\log_2 N})$ breaks $C < 2$ iff its effective digit-transition survival factor $\lambda_{\mathrm{eff}}$ exceeds $1/\sqrt{2}$, we prove exact integer thresholds and structural obstructions ruling out rank-1-even finite-state families.
+
+\begin{theorem}[Binary Observability Budget, Coarea, and Rank-1-Even Obstruction]
+\label{thm:m2}
+\mbox{}
+\begin{enumerate}
+  \item \emph{Sub-2 exact integer criterion:} For positive integers $a, b$, $2a^2 \le b^2$ forces the powering constant $C = \sqrt{4 \log_2(b/a)} \ge 2$. Moreover, $707106 / 10^6 < 1/\sqrt{2} < 707107 / 10^6$, and all five Operations Atlas v5 powering brackets ($1/2$, $127/448$, $72549/125000$, $58052/100000$, $1/\sqrt{2}$) are certified by exact integer powers.
+  \item \emph{Binary observability rank-nullity budget:} Proved constructively in \code{binary_observability_rank_nullity_budget}, every $m \times d$ binary matrix $M$ over $\F_2$ satisfies
+  \[
+    2^d \le 2^m \cdot |\ker_{\F_2}(M)|.
+  \]
+  \item \emph{Finite-grid coarea:} For any rank function $r(y)$ with fiber sizes $\ge 2^{r(y)}$ partitioning a discrete box of volume $(2M)^d$, $\sum_y 2^{r(y)} \le (2M)^d$.
+  \item \emph{Universal rank-1-even spectral obstruction:} For every finite $n$-state transition system with nonnegative matrices $A_L, A_H$ satisfying row-sum budgets $2\sum_j A_L(i,j) \le S$ and $4\sum_j A_H(i,j) \le S$ ($W_L \le 1/2$, $W_H \le 1/4$, $k_H \ge 1$), the effective operator $T_{\mathrm{eff}} = 7 A_L + 5 A_H$ satisfies
+  \[
+    4^d (T_{\mathrm{eff}}^d \mathbf{1})_i \le (19 S)^d \qquad (\forall d \ge 0,\; \forall i < n),
+  \]
+  yielding $\lambda_{\mathrm{eff}} \le 19/28 < 1/\sqrt{2}$ via $2 \cdot 19^2 = 722 < 784 = 28^2$ and $2^{33} \cdot 19^{60} \le 28^{60}$, so $C > 2.097 > 2$ uniformly over all finite state counts $n$.
+  \item \emph{Carry contamination and correlated caps:} The naive base-4 carry-rectangle $\{0,1,3\} + 4\{0,1,3\}$ contains the 3-APs $(1,7,13)$ and $(3,4,5)$, whereas our general all-base carry-guard preserves 3-AP-freeness; moreover, non-rectangular correlated caps strictly beat product caps ($6 > 4$ on $[0,3)^2$ and the $5$-point parabola on $\Z_5^2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Part~(2) is proved constructively in zero-Mathlib Lean~4 (using zero \code{Classical.choice}) by induction on the number of rows $m$: adding one parity check $h : \mathrm{Fin}(2^d) \to \mathrm{Bool}$ splits the kernel via XOR involution $x \mapsto x \oplus x_0$ whenever an odd-parity witness $x_0$ exists, halving $|\ker|$ by at most a factor of $2$. Part~(4) follows by exact row-sum induction on $d$.
+\end{proof}
+
+\FloatBarrier
+
+\section{Module 3: 4a Cap-Set Outer Assembly, Multinomial Entropy, and Dichotomy}
+\label{sec:m3}
+
+Let $\mathrm{IsF3Cap}(n, A)$ denote that $A \subseteq \F_3^n$ contains no three distinct collinear points (equivalently no 3-AP $x, y, z$ with $x + y + z = 0$ in $\F_3^n$).
+
+\begin{theorem}[Tag-Fibered Cap-Set Product, Entropy, Dichotomy, and \texorpdfstring{$\F_3^{1..4}$}{F\_3\^{}1..4}]
+\label{thm:m3}
+\mbox{}
+\begin{enumerate}
+  \item \emph{Unconditional tag-fibered product:} For all $m, n \ge 0$, any cap $A \subseteq \F_3^m$, any tagging map $\mathrm{tag} : \F_3^m \to \N$, and any family of caps $B_t \subseteq \F_3^n$, the fibered set $\{(u,v) \in \F_3^{m+n} : u \in A,\; v \in B_{\mathrm{tag}(u)}\}$ is a cap in $\F_3^{m+n}$.
+  \item \emph{Pure-integer multinomial weight-entropy bound:} For all $N, a, b, c \in \N$ with $a + b + c = N$,
+  \[
+    \binom{N}{a,b,c} a^a b^b c^c \le N^N,
+  \]
+  together with the exact trinomial sum identity $\sum_{a+b+c=N} \binom{N}{a,b,c} = 3^N$ and pigeonhole lower bound.
+  \item \emph{General codimension-1 affine hyperplane label-extension dichotomy:} For every modulus $m \ge 2$ and every codimension-1 hyperplane projection on $\Z_m^n$, any fiber-label extension splits into an on-hyperplane core of size $m^{n-1}$ and an off-hyperplane complement of size $(m-1)m^{n-1}$ (instantiated on \code{Group52}: $3^8 = 6561 = 2187 + 4374$).
+  \item \emph{Exact low-dimensional caps and Pellegrino $20$-cap:} $r_3(\F_3^1)=2$, $r_3(\F_3^2)=4$, an explicit $9$-cap in $\F_3^3$, and pure-kernel verification of the $20$-point Pellegrino cap~\cite{Pellegrino1970} in $\F_3^4$, certified by the integer powering bracket
+  \[
+    211474^4 < 20 \cdot 100000^4 < 211475^4 \qquad (2.11474 < 20^{1/4} < 2.11475).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\noindent Notably, \code{Solution.solve_C3} discharges all of \code{C3_Statement} using strictly \code{[propext, Quot.sound]} (\textbf{zero \code{Classical.choice}}).
+
+\FloatBarrier
+
+\section{Module 4: 4b Furstenberg--S\'{a}rk\"{o}zy Locality Obstruction and Exact \texorpdfstring{$r_{\mathrm{sq}}(1..50)$}{r\_sq(1..50)}}
+\label{sec:m4}
+
+Let $r_{\mathrm{sq}}(N)$ denote the maximum size of $A \subseteq \{0, 1, \dots, N-1\}$ such that $y - x$ is never a positive perfect square $t^2$ ($t \ge 1$) for $x, y \in A$ (OEIS A030193).
+
+\begin{theorem}[All-\texorpdfstring{$(B,k,w)$}{(B,k,w)} Locality Obstruction, CRT/Ruzsa Lift, and Exact \texorpdfstring{$r_{\mathrm{sq}}(1..50)$}{r\_sq(1..50)}]
+\label{thm:m4}
+\mbox{}
+\begin{enumerate}
+  \item \emph{Universal locality obstruction:} For all bases $B \ge 2$ and window widths $w \ge 1$, letting $q = B^w + 1$, the set of multiples of $q$ avoids every shifted width-$w$ difference $B^j h$ ($1 \le h < B^w$, $j \ge 0$) because $\gcd(q, B) = 1$ forces $q \mid h$, impossible for $0 < h < q$; yet it still contains $q(q+1) - q = q^2$. For $(B,k,w)=(4,8,2)$ we certify the explicit witness of size $|A|=3855$ with $306 - 17 = 17^2$.
+  \item \emph{Coprime CRT square-difference lift and Ruzsa powering:} If $\gcd(M_1, M_2) = 1$ and $A_i \subseteq \Z_{M_i}$ avoids nonzero squares modulo $M_i$, then the CRT product avoids nonzero squares modulo $M_1 M_2$. Instantiated on $M=5, 13, 65$ (size $7$ mod $65$, following Ruzsa~\cite{Ruzsa1984}), with exact integer exponent bracket $65^{103} < 7^{221} < 65^{104}$ ($\,\log_{65}(7) \approx 0.46607$).
+  \item \emph{Pure-kernel exact $r_{\mathrm{sq}}(1..50)$:} For every integer $1 \le N \le 50$, both the upper bound $r_{\mathrm{sq}}(N) \le \mathrm{rsqTable}(N)$ and an explicit achieving witness of size $\mathrm{rsqTable}(N)$ are checked without \code{native_decide}, including the $12$-length plateau $r_{\mathrm{sq}}(23) = \cdots = r_{\mathrm{sq}}(34) = 10$ (Table~\ref{tab:sarkozy}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Pure-kernel verified Furstenberg--S\'{a}rk\"{o}zy extremals $r_{\mathrm{sq}}(N)$ for $1 \le N \le 50$ (OEIS A030193), proved via a $763$-node non-circular clique-cover and span-split certificate tree.}
+\label{tab:sarkozy}
+\small
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+$N$ & $+1$ & $+2$ & $+3$ & $+4$ & $+5$ & $+6$ & $+7$ & $+8$ & $+9$ & $+10$ \\
+\midrule
+$0+$  & 1 & 1 & 2 & 2 & 2 & 3 & 3 & 4 & 4 & 4 \\
+$10+$ & 5 & 5 & 6 & 6 & 6 & 7 & 7 & 8 & 8 & 8 \\
+$20+$ & 9 & 9 & 10 & 10 & 10 & 10 & 10 & 10 & 10 & 10 \\
+$30+$ & 10 & 10 & 10 & 10 & 11 & 11 & 11 & 12 & 12 & 12 \\
+$40+$ & 12 & 12 & 13 & 13 & 13 & 13 & 13 & 14 & 14 & 14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Non-circular certificate architecture]
+Instead of a circular inductive lookup on $r_{\mathrm{sq}}$, the certificate data (\code{SarkozyCertData.lean}, $53$\,KB) uses a strictly well-founded \code{maxSpan} recursion with span ceilings $\{22, 34, 37, 42, 47\}$, combining exact square-difference clique covers (at most one point per clique) with branch-and-bound splits. All $50$ exact extremals reduce to just $763$ proof-tree nodes and compile in $3.0$\,s.
+\end{proof}
+
+\FloatBarrier
+
+\section{Module 5: Exact Affine Plane Crowns \texorpdfstring{$r_4(\F_5^2)=11$}{r\_4(F\_5\^{}2)=11}, \texorpdfstring{$r_5(\F_7^2)=22$}{r\_5(F\_7\^{}2)=22}, and 3D Cubes}
+\label{sec:m5}
+
+A subset $A \subseteq \F_p^2$ is $k$-AP-free ($k \le p$) iff no affine line $L$ of $\mathrm{AG}(2,p)$ contains a $k$-AP of $A$. First, we prove exact line-cap equivalences on $\F_5$ and $\F_7$: a subset of $\F_5$ is $4$-AP-free iff its size is $\le 3$, and a subset of $\F_7$ is $5$-AP-free iff its size is $\le 4$ (because any $5$ elements of $\F_7$ omit only $2$ points $u,v$, and the nonzero difference $d = v - u$ generates a cyclic order placing $u,v$ adjacently, leaving $5$ consecutive points in $5$-AP).
+
+\begin{theorem}[Pure-Kernel Geometric Proofs of \texorpdfstring{$r_5(\F_7^2)=22$}{r\_5(F\_7\^{}2)=22} and \texorpdfstring{$r_4(\F_5^2)=11$}{r\_4(F\_5\^{}2)=11}]
+\label{thm:m5-planes}
+\mbox{}
+\begin{enumerate}
+  \item \emph{Exact $r_5(\F_7^2) = 22$:} Every $5$-AP-free subset $A \subseteq \F_7^2$ satisfies $|A| \le 22$, and the explicit $22$-point witness \code{0x1700334275e0f} is $5$-AP-free (\code{exact_r5_f7_sq_eq_22}).
+  \item \emph{Exact $r_4(\F_5^2) = 11$:} Every $4$-AP-free subset $A \subseteq \F_5^2$ satisfies $|A| \le 11$, and the explicit $11$-point witness \code{0x62ce7} is $4$-AP-free (\code{exact_r4_f5_sq_eq_11}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Geometric proof sketches (100\% pure-kernel formalized)]
+\emph{Case $r_5(\F_7^2) = 22$:} Suppose $|B| = 23$ with every line of $\mathrm{AG}(2,7)$ having $c_L \le 4$. First, no line can have $c_L = 1$ ($t_1 = 0$): otherwise the unique point $P_0 \in B \cap L$ would see at most $7 \cdot 3 = 21 < 22$ other points of $B$ across the remaining $7$ lines through $P_0$. Thus $c_L \in \{0,2,3,4\}$ for all $56$ lines. In each of the $8$ parallel classes, $\sum_{c<7} c_L = 23$ is odd, forcing at least one line of size $3$, which sharpens the pair sum to $\sum_{c<7} c_L(c_L-1) \le 58 + 8 z(\mathrm{dir})$ where $z(\mathrm{dir}) \le 1$ is the number of empty lines in direction $\mathrm{dir}$. Summing over all $8$ parallel classes against total ordered pairs $23 \cdot 22 = 506$ forces $Z = \sum_{\mathrm{dir}} z(\mathrm{dir}) \ge 6$ empty lines in distinct parallel classes. Yet the union of $Z$ pairwise-intersecting empty lines covers $\sum_{i} 7 - \binom{Z}{2}$ points inside the $26$-point complement $\F_7^2 \setminus B$, giving the cleared-integer Bonferroni inequality $14 Z \le 52 + Z(Z-1)$, which is violated for $6 \le Z \le 8$ ($84 > 82$, $98 > 94$, $112 > 108$).
+
+\emph{Case $r_4(\F_5^2) = 11$:} Suppose $|B| = 12$ with every line of $\mathrm{AG}(2,5)$ having $c_L \le 3$. In each of the $6$ parallel classes, $\sum_{c<5} c_L = 12$ is even, forcing at least one even line ($0$ or $2$) and giving $\sum_{c<5} c_L(c_L-1) \le 20 + 4 z(\mathrm{dir})$. Summing against $12 \cdot 11 = 132$ ordered pairs forces $Z \ge 3$ empty lines $L_1, L_2, L_3$ in distinct directions. Translating $P_0 = L_1 \cap L_2$ to $(0,0)$ yields a translated $4$-AP-free set $B'$ whose $13$-point complement contains $U' = L_1' \cup L_2' \cup L_3'$ ($|U'| \ge 12$), leaving at most one extra empty point $q$. A Kernighan bitmask test (\code{m &&& (m - 1) == 0}) over all canonical triples and $q < 25$ shows every completion $U' \cup \{q\}$ leaves a line of $\mathrm{AG}(2,5)$ meeting $U' \cup \{q\}$ in at most $1$ point, forcing $|B' \cap L| \ge 4$, contradiction.
+\end{proof}
+
+\begin{theorem}[Universal All-Prime 3D Parallel-Plane Deficit-Square Ceiling and Cubes]
+\label{thm:m5-cubes}
+\mbox{}
+\begin{enumerate}
+  \item For every integer $p \ge 2$, size $m \le p c$, and $K = p^2 + p + 1$ parallel plane classes of $p$ planes in $\mathrm{AG}(3,p)$ with per-plane cap $c$, class sum $m$, and total ordered pairs $(p+1)m(m-1)$, Cauchy--Schwarz on deficits $\sum_{b<p}(c - c_b)^2 \le (pc - m)^2$ yields the cleared-integer ceiling
+  \[
+    K(p c^2 + m) + (p+1)m(m-1) + 2 K p c m \le K\bigl((pc)^2 + m^2 + 2 c m\bigr).
+  \]
+  Immediate 1-line corollaries give $r_3(\F_3^3) \le 9$ (exact via $9$-cap), $r_4(\F_5^3) \le 49$, and $r_5(\F_7^3) \le 144$.
+  \item Pure-kernel slab-sliced checkers (\code{checkCubeLines}, max shift $49 < 256$) certify an explicit $42$-point $4$-AP-free witness in $\F_5^3$ across all $775$ affine lines and a $104$-point $5$-AP-free witness in $\F_7^3$ across all $2{,}793$ affine lines, proving $42 \le r_4(\F_5^3) \le 49$ and $104 \le r_5(\F_7^3) \le 144$, plus an all-dimension 3D-subspace supersaturation transfer $\sum_{H < M} (|A \cap H| - r_3) \ge \deg\cdot|A| - M r_3$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Module 6: Erd\H{o}s \#160 Chromatic Transfers, Separation, and Controls}
+\label{sec:m6}
+
+Let $h(N)$ denote the minimum number of colors required to color $\{0, \dots, N-1\}$ so that every $4$-AP receives at least $3$ distinct colors (Erd\H{o}s Problem~\#160~\cite{Erdos1970,Hunter2022}), and let $\chi_4(N)$ denote the ordinary van der Waerden $4$-AP coloring number (every $4$-AP receives $\ge 2$ colors).
+
+\begin{theorem}[Chromatic-Density Duality, Erd\H{o}s \#160 Transfers, and Separation]
+\label{thm:m6}
+\mbox{}
+\begin{enumerate}
+  \item \emph{All-$k$ chromatic-density duality:} Any $r$-coloring of $[0,N)$ with no monochromatic $k$-AP obeys $N \le r \cdot R_k(N)$ for any upper bound $R_k(N)$ on $k$-AP-free subsets.
+  \item \emph{Exact Erd\H{o}s \#160 density transfers:} For every valid Erd\H{o}s~\#160 $c$-coloring of $[0,N)$ ($c \ge 2$), the union of any two color classes is $4$-AP-free, yielding $2N \le c \cdot r_4(N)$ by double-counting off-diagonal pairs $(c_1 \ne c_2)$; moreover, for every $M \le N$ with $3M \le 2N+1$, every color class on $[0,M)$ is $3$-AP-free (since any $3$-AP $a, a+d, a+2d < M$ extends inside $[0,N)$ to a $4$-AP via $a+3d < N$ or $a-d \ge 0$), yielding $M \le c \cdot r_3(M)$.
+  \item \emph{Exact finite anti-substitution separation:} Using the van der Waerden witness $W(4,2)-1 = 34$ (\code{0x3712e25c4}), $\chi_4(N) = 2$ for all $4 \le N \le 34$, whereas no $2$-coloring satisfies Erd\H{o}s~\#160 for $N \ge 4$ and the explicit coloring \code{[0, 0, 1, 2, 1, 0, 2, 1, 0, 1, 2, 2]} certifies $h(N) = 3$ for all $4 \le N \le 12$, giving strict separation $\chi_4(4..34)=2 < 3 = h(4..12)$.
+  \item \emph{Non-vacuity and adversarial negative controls:} Explicit inhabited witness lemmas and adversarial counterexamples verify that every hypothesis bundle across Modules~1--6 is non-vacuous and strict.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Verification Architecture and Reproducibility}
+\label{sec:verify}
+
+All proof modules compile under \code{leanprover/lean4:v4.36.0} with zero Mathlib dependencies ($29$ Lake build jobs, $0$ errors, $0$ warnings). Independent verification comprises four layers:
+\begin{enumerate}
+  \item \textbf{Axiom Audit:} \code{VerifyAxioms.lean} audits all $43$ exported theorems and Palomar solutions \code{Solution.solve_C1}--\code{solve_C6}; every declaration depends strictly on the standard foundation \code{[propext, Classical.choice, Quot.sound]} (with \code{solve_C2} and \code{solve_C3} using zero \code{Classical.choice}).
+  \item \textbf{Fresh Independent Kernel Replay:} Both \code{lake env leanchecker --fresh TripleCrown} and \code{lake env leanchecker --fresh Solution} terminate with exit code~$0$.
+  \item \textbf{AST-Audited Zero-Float Oracle:} The script \code{scripts/verify_triple_crown.py} enforces via Python's \code{ast} module zero float literals, zero \code{float()} calls, zero \code{ast.Div} nodes, and zero floating-point imports; audits all $12$ Lean files for banned tokens or local path leaks; and independently checks all $5$ $D$-flow duals, all $4$c brackets, \code{Group52}, Pellegrino's $20$-cap, all $50$ exact $r_{\mathrm{sq}}(1..50)$ values, $\F_5^2=11$, $\F_7^2=22$, $\F_5^3$ ($42$ pts), $\F_7^3$ ($104$ pts), and Erd\H{o}s~\#160 separation.
+  \item \textbf{Live Kernel Tamper Rejection:} The oracle feeds $3$ deliberately forged Lean claims into \code{lake env lean} and asserts non-zero rejection on every claim.
+\end{enumerate}
+
+\section*{Authorship and AI Assistance Disclosure}
+Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}) directed this research program, problem formulation, structural scope gates, verification standards, and final approval. Large language model tools assisted in drafting Lean~4 proof scripts, exact-integer verification code, and AMS-\LaTeX{} typesetting under continuous human supervision. Every formal theorem is independently checked by the Lean~4.36.0 kernel (\code{leanchecker --fresh}) strictly within standard foundations, and every finite computational witness is independently re-verified by the zero-float Python oracle. Code is released under Apache-2.0; this manuscript is released under CC-BY-4.0.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

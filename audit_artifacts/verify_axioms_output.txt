@@ -1,0 +1,60 @@
+'TripleCrown.DFlowAllK.dflow_periodic_implies_rk_lower' depends on axioms: [propext, Quot.sound]
+'TripleCrown.DFlowAllK.dflow_zero_padding_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCrown.DFlowAllK.dflow_sandwich_factor_all_k' depends on axioms: [propext, Quot.sound]
+'TripleCrown.DFlowAllK.dflow_potential_dual_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCrown.DFlowAllK.dflow_exact_atlas_k3_D1_to_8_and_k4_D1_to_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TripleCrown.DFlowAllK.orbit_direction_gate_all_k' depends on axioms: [propext, Quot.sound]
+'TripleCrown.DFlowAllK.alteration_gate_exact_cubic_bound' depends on axioms: [propext, Quot.sound]
+'TripleCrown.DFlowAllK.geometric_grid_loss_transfer' depends on axioms: [propext]
+'TripleCrown.DFlowAllK.erdos3_dflow_dyadic_summability_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TripleCrown.FourCMatrix.fourc_sub2_exact_integer_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCrown.FourCMatrix.fourc_atlas_v5_exact_threshold_brackets' does not depend on any axioms
+'TripleCrown.FourCMatrix.multidim_digit_loss_amgm_bound' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FourCMatrix.binary_observability_rank_nullity_budget' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FourCMatrix.finite_grid_coarea_bound' depends on axioms: [propext]
+'TripleCrown.FourCMatrix.rank1_even_spectral_obstruction_all_machines' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FourCMatrix.carry_rectangle_counterexample_and_guard' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FourCMatrix.carry_guard_product_3ap_free' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FourCMatrix.nonrectangular_correlated_cap_beats_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TripleCrown.FourACapSet.tag_fibered_capset_product_3ap_free' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FourACapSet.multinomial_weight_entropy_all_N' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FourACapSet.affine_label_dichotomy_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCrown.FourACapSet.exact_r3_f3_dim1_to_4_and_capset_powering' depends on axioms: [propext]
+'TripleCrown.FourBSarkozy.sarkozy_locality_obstruction_all_B_k_w' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FourBSarkozy.sarkozy_general_crt_product' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FourBSarkozy.sarkozy_modular_witnesses_and_powering' depends on axioms: [propext]
+'TripleCrown.FourBSarkozy.exact_sarkozy_extremals_1_to_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCrown.FiniteCubeAndPlaneCrowns.f5_line_4ap_free_iff_le_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TripleCrown.FiniteCubeAndPlaneCrowns.f7_line_5ap_free_iff_le_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TripleCrown.FiniteCubeAndPlaneCrowns.exact_r5_f7_sq_eq_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCrown.FiniteCubeAndPlaneCrowns.exact_r4_f5_sq_eq_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCrown.FiniteCubeAndPlaneCrowns.universal_fp3_plane_deficit_bound' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FiniteCubeAndPlaneCrowns.universal_fp3_three_cube_ceilings' depends on axioms: [propext, Quot.sound]
+'TripleCrown.FiniteCubeAndPlaneCrowns.exact_f5_cube_42_and_f7_cube_104_and_supersat' depends on axioms: [propext,
+ Quot.sound]
+'TripleCrown.Erdos160AndControls.chromatic_density_duality_all_k' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TripleCrown.Erdos160AndControls.erdos160_exact_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleCrown.Erdos160AndControls.erdos160_anti_substitution_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TripleCrown.Erdos160AndControls.nonvacuity_and_adversarial_controls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Solution.solve_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C2' depends on axioms: [propext, Quot.sound]
+'Solution.solve_C3' depends on axioms: [propext, Quot.sound]
+'Solution.solve_C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C6' depends on axioms: [propext, Classical.choice, Quot.sound]

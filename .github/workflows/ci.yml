@@ -1,0 +1,43 @@
+name: Lean 4.36.0 Fresh Kernel & Oracle CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build zero-Mathlib Lean 4 suite (warnings as errors)
+        run: |
+          lake build TripleCrown Challenge Solution VerifyAxioms
+
+      - name: Fresh independent kernel replay (leanchecker --fresh)
+        run: |
+          lake env leanchecker --fresh TripleCrown
+          lake env leanchecker --fresh Solution
+
+      - name: Verify transitive axioms parity
+        run: |
+          lake env lean VerifyAxioms.lean > /tmp/ci_axioms.txt
+          diff -u audit_artifacts/verify_axioms_output.txt /tmp/ci_axioms.txt
+
+      - name: Run zero-float AST-audited Python oracle & live tamper test
+        run: |
+          python3 scripts/verify_triple_crown.py
+          python3 scripts/check_readme_axioms.py
+
+      - name: Verify SHA-256 frozen distribution manifest
+        run: |
+          sha256sum -c CHECKSUMS.sha256

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Triple-Crown Engines for Erdos Problem #142 in Zero-Mathlib Lean 4: All-k D-Flow & Exact Potential Duals, Matrix Half-Rank 4c Obstruction, 4a Outer-Assembly & Label Dichotomy, 4b Locality & Exact r_sq(1..50), End-to-End r_5(F_7^2)=22 & 3D Cube Crowns, and Erdos #3/#160 Chromatic Bridges"
+message: "If you use this Lean 4 formalization or paper, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos-142-triple-crown-dflow-cube-and-obstruction-engine"
+keywords:
+  - "Erdos problem 142"
+  - "additive combinatorics"
+  - "Lean 4"
+  - "zero-Mathlib formal verification"
+  - "D-flow"
+  - "Behrend 4c"
+  - "cap set 4a"
+  - "Furstenberg-Sarkozy 4b"
+  - "affine planes"
+  - "Erdos 160"

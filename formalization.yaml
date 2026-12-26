@@ -1,0 +1,23 @@
+schema_version: "0.4"
+id: "erdos-142-triple-crown-dflow-cube-and-obstruction-engine"
+title: "Triple-Crown Engines for Erdos Problem #142 in Zero-Mathlib Lean 4"
+version: "1.0.0"
+date: "2026-12-26"
+authors:
+  - name: "Alexander Stephen Donahue"
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+repository: "https://github.com/0thernes/erdos-142-triple-crown-dflow-cube-and-obstruction-engine"
+license_code: "Apache-2.0"
+license_docs: "CC-BY-4.0"
+toolchain: "leanprover/lean4:v4.36.0"
+mathlib: false
+challenge_file: "Challenge.lean"
+solution_file: "Solution.lean"
+axiom_audit_file: "VerifyAxioms.lean"
+allowed_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+peer_reviewed: false
+ai_assisted: true

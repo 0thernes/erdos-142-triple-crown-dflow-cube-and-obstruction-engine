@@ -1,0 +1,19 @@
+name = "TripleCrownEngine"
+version = "1.0.0"
+defaultTargets = ["TripleCrown", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "TripleCrown"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"
